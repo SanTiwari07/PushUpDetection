@@ -44,3 +44,7 @@ The system tracks the relative position of the nose, shoulders, and wrists to de
 5. Each full movement cycle counts as one push-up  
 
 ---
+
+## Licence
+
+© 2026 Sanskar Tiwari. All rights reserved. You may view this project, but you need my written permission to use any part of it. See [LICENSE](LICENSE).
