@@ -1,50 +1,47 @@
-# Push-Up Detection Using ml5.js and PoseNet
+<p align="center">
+  <img src="docs/images/banner.webp" width="100%" alt="Push-up Detection: counts your push-ups through a webcam.">
+</p>
 
-## Overview
+<h1 align="center">Push-up Counter</h1>
 
-This project is a real-time push-up counter built using **p5.js** and **ml5.js PoseNet**.  
-It uses a webcam feed to detect human body keypoints and counts push-ups based on body movement logic.
+<p align="center">
+  <strong>Your webcam counts the push-ups, so you can stop counting.</strong><br>
+  It runs in the browser. There is nothing to install.
+</p>
 
-The system tracks the relative position of the nose, shoulders, and wrists to determine whether the user is in the **UP** or **DOWN** position and increments the counter when a full push-up is completed.
+<p align="center">
+  <a href="https://santiwari07.github.io/PushUpDetection/"><img src="https://img.shields.io/badge/Try_it_with_your_camera-c2410c?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Try it with your camera"></a>
+</p>
 
----
+Was that 17 or 18? Face your webcam, start, and the number goes up by itself.
 
-## Features
+## How it counts
 
-- Live webcam video feed  
-- Real-time PoseNet body tracking  
-- Automatic push-up counting  
-- UP / DOWN state detection  
-- Confidence-based keypoint validation  
-- On-canvas reset button  
-- Visual overlays for shoulders, wrists, and nose  
-- Debug values for tuning thresholds  
+<p align="center">
+  <img src="docs/images/how-it-counts.webp" width="100%" alt="Three steps: head up, nose more than 90 pixels below the shoulder line, then back up, which adds one">
+</p>
 
----
+The page finds your nose, shoulders and wrists in every frame. Going down and coming back up counts as one. The gap between the two limits stops a small wobble from adding extra push-ups.
 
-## Tech Stack
+If it cannot see all five points clearly, it shows "Low confidence" and waits.
 
-- HTML5  
-- JavaScript  
-- p5.js  
-- ml5.js (PoseNet)
+## Good to know
 
----
+- **Face the camera.** Your head, shoulders and both hands need to be in the picture.
+- **Distance matters.** The limits are in pixels, so very far away they are harder to reach.
+- **It counts, it does not coach.** It cannot tell a good push-up from a bad one.
+- **Your video stays with you.** The model runs on your own device.
 
-## How It Works
+It grew out of my [skeleton detection](https://github.com/SanTiwari07/SkeletonDetection) page.
 
-1. Webcam captures live video  
-2. PoseNet detects body keypoints  
-3. The program calculates:
-   - Vertical difference between nose and shoulders
-   - Wrist position relative to shoulders  
-4. A state machine (`UP → DOWN → UP`) is used:
-   - Head moves down past a threshold → `DOWN`
-   - Head returns up → push-up count increases  
-5. Each full movement cycle counts as one push-up  
+## Built with
 
----
+p5.js, ml5.js and PoseNet.
+
+This project is finished and archived. Thank you for stopping by.
 
 ## Licence
 
 © 2026 Sanskar Tiwari. All rights reserved. You may view this project, but you need my written permission to use any part of it. See [LICENSE](LICENSE).
+
+<p align="center"><sub><b>Push-up Counter</b> · <a href="https://santiwari07.github.io">More projects by Sanskar Tiwari</a></sub></p>
